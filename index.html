@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор подписи Optimum F.R.S. для Яндекс Почты</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #F5F6F8;
+      color: #222222;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: #666666;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #444444;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #D5D8DE;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #FE5722;
+    }
+    .preview-box {
+      border: 1px dashed #D5D8DE;
+      border-radius: 10px;
+      padding: 20px;
+      background: #FFFFFF;
+      margin-bottom: 18px;
+    }
+    .preview-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #888888;
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #FE5722;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #E64A19; }
+    .status {
+      font-size: 14px;
+      color: #1B8A4B;
+      font-weight: 500;
+    }
+    .steps {
+      background: #F8F9FB;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .steps h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .steps li {
+      margin-bottom: 6px;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Подпись Optimum F.R.S. для Яндекс Почты</h1>
+    <p class="subtitle">Заполните свои данные, нажмите «Скопировать подпись» и вставьте в настройки Яндекс Почты.</p>
+
+    <div class="grid">
+      <div>
+        <label for="name">Фамилия Имя</label>
+        <input id="name" type="text" value="Фамилия Имя">
+      </div>
+      <div>
+        <label for="role">Должность</label>
+        <input id="role" type="text" value="Должность">
+      </div>
+      <div>
+        <label for="phone">Телефон (необязательно)</label>
+        <input id="phone" type="text" value="+7 (977) 257-46-47" placeholder="Оставьте пустым, чтобы скрыть">
+      </div>
+      <div>
+        <label for="email">Почта (необязательно)</label>
+        <input id="email" type="email" value="i.familiya@ofrs.pro" placeholder="Оставьте пустым, чтобы скрыть">
+      </div>
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label">Предпросмотр</div>
+      <div id="signature-preview"></div>
+    </div>
+
+    <div class="actions">
+      <button id="copy-btn" type="button">Скопировать подпись</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div class="steps">
+      <h2>Как вставить в Яндекс Почту</h2>
+      <ol>
+        <li>Откройте <strong>Яндекс Почту</strong> → значок шестерёнки (<strong>Все настройки</strong>) → <strong>Личные данные, подпись, портрет</strong>.</li>
+        <li>Прокрутите до блока <strong>Ваши подписи</strong> и поставьте курсор в поле редактора подписи.</li>
+        <li>Нажмите <strong>Ctrl+V</strong> (Windows) или <strong>Cmd+V</strong> (Mac).</li>
+        <li>Нажмите <strong>Добавить подпись</strong> (или <strong>Сохранить изменения</strong>).</li>
+      </ol>
+      <div class="note">
+        Важно: не вставляйте HTML-код вручную — копируйте именно кнопкой выше, чтобы Яндекс Почта приняла оформление и ссылки.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inputs = {
+      name: document.getElementById('name'),
+      role: document.getElementById('role'),
+      phone: document.getElementById('phone'),
+      email: document.getElementById('email')
+    };
+    const preview = document.getElementById('signature-preview');
+    const copyBtn = document.getElementById('copy-btn');
+    const status = document.getElementById('status');
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function cleanPhoneHref(phone) {
+      const digits = phone.replace(/[^\d+]/g, '');
+      return digits || '+79772574647';
+    }
+
+    function buildSignatureHtml() {
+      const name = escapeHtml(inputs.name.value.trim() || 'Фамилия Имя');
+      const role = escapeHtml(inputs.role.value.trim() || 'Должность');
+      const rawPhone = inputs.phone.value.trim();
+      const rawEmail = inputs.email.value.trim();
+
+      const phoneRow = rawPhone
+        ? `  <tr>
+    <td style="padding:0;color:#222222;">Тел.: <a href="tel:${escapeHtml(cleanPhoneHref(rawPhone))}" style="color:#222222;text-decoration:none;"><span style="color:#222222;text-decoration:none;">${escapeHtml(rawPhone)}</span></a></td>
+  </tr>\n`
+        : '';
+
+      const emailRow = rawEmail
+        ? `  <tr>
+    <td style="padding:0;color:#222222;">Почта: <a href="mailto:${escapeHtml(rawEmail)}" style="color:#222222;text-decoration:none;"><span style="color:#222222;text-decoration:none;">${escapeHtml(rawEmail)}</span></a></td>
+  </tr>\n`
+        : '';
+
+      return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#222222;">
+  <tr>
+    <td style="padding:0 0 8px 0;color:#666666;">С уважением,</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 2px 0;font-size:15px;font-weight:bold;color:#222222;">${name}</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 10px 0;color:#666666;">${role} &middot; Optimum: F.R.S.</td>
+  </tr>
+${phoneRow}${emailRow}  <tr>
+    <td style="padding:0;color:#222222;">Мы в мессенджерах: <a href="https://t.me/optimum_business" target="_blank" style="color:#FE5722;text-decoration:underline;">Telegram</a> &middot; <a href="https://max.ru/id7707414640_biz" target="_blank" style="color:#FE5722;text-decoration:underline;">Макс</a> &middot; <a href="https://vk.ru/optimum_frs" target="_blank" style="color:#FE5722;text-decoration:underline;">ВК</a></td>
+  </tr>
+  <tr>
+    <td style="padding:0;color:#666666;">127018, Москва, Сущёвский Вал, 5, стр. 3, офис 408</td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 12px 0;"><a href="https://ofrs.pro/?utm_source=email&amp;utm_medium=signature&amp;utm_campaign=employee_signature" target="_blank" style="color:#FE5722;text-decoration:none;font-weight:bold;">ofrs.pro</a></td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 8px 0;border-top:1px solid #E5E5E5;">
+      <a href="https://ofrs.pro/?utm_source=email&amp;utm_medium=signature&amp;utm_campaign=employee_signature" target="_blank" style="text-decoration:none;"><img src="https://ofrs.pro/Style/img/logo-optimum.svg" width="181" height="45" border="0" alt="Optimum F.R.S." style="display:block;border:0;outline:none;text-decoration:none;width:181px;height:45px;"></a>
+    </td>
+  </tr>
+</table>`;
+    }
+
+    function render() {
+      preview.innerHTML = buildSignatureHtml();
+    }
+
+    Object.values(inputs).forEach(el => el.addEventListener('input', render));
+    render();
+
+    copyBtn.addEventListener('click', () => {
+      const range = document.createRange();
+      range.selectNodeContents(preview);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      status.textContent = 'Скопировано! Теперь вставьте (Cmd+V / Ctrl+V) в Яндекс Почту.';
+      setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  </script>
+</body>
+</html>
